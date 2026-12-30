@@ -19,42 +19,42 @@ export default function Services() {
       title: "Backend Engineering",
       icon: Server,
       description:
-        "I build scalable, high-performance APIs and systems using Node.js, Flask, PostgreSQL, Redis, and more.",
+        "I build REST APIs and backend services with Node.js, NestJS, PostgreSQL and Redis.",
       gradient: "from-purple-500 to-violet-600",
     },
     {
       title: "Frontend Development",
       icon: MonitorSmartphone,
       description:
-        "React, Next.js, Tailwind — I craft responsive UI components and performant frontend systems.",
+        "I build web interfaces with React, Next.js and Tailwind CSS.",
       gradient: "from-violet-500 to-purple-600",
     },
     {
       title: "DevOps & Deployment",
       icon: Activity,
       description:
-        "CI/CD pipelines, Docker, GitHub Actions, Linux — I ship production-ready systems with zero-downtime deployments.",
+        "I work with AWS, Docker, GitHub Actions and Linux to build and deploy applications.",
       gradient: "from-pink-500 to-purple-600",
     },
     {
-      title: "Cybersecurity",
+      title: "Application Security",
       icon: Lock,
       description:
-        "Hardened backends, secure architecture, and good opsec practices — security baked into every layer.",
+        "I implement authentication, role-based access, input validation and tenant isolation.",
       gradient: "from-purple-600 to-pink-500",
     },
     {
       title: "Automation & Scripting",
       icon: Wand2,
       description:
-        "Custom bots, automation tools, data pipelines — I automate the boring to focus on scale.",
+        "I write scripts, bots and data pipelines to reduce manual work.",
       gradient: "from-violet-600 to-purple-500",
     },
     {
       title: "System Design",
       icon: Code,
       description:
-        "I design fault-tolerant, modular systems optimized for uptime, scalability, and observability.",
+        "I design services with retries, idempotency, queues and monitoring in mind.",
       gradient: "from-purple-500 to-pink-600",
     },
   ];

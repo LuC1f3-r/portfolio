@@ -27,14 +27,14 @@ const socialLinks = [
 const dayCyclePhrases = [
   "LuC1f3-r",
   "Backend Engineer",
-  "Microservices Architect",
+  "Microservices",
   "Event-Driven Systems",
   "AWS Cloud",
 ];
 const nightCyclePhrases = [
   "Full Stack Developer",
-  "Product Architect",
-  "Absorbing Something New",
+  "Personal Projects",
+  "Trying New Tools",
 ];
 
 const NAME_CLASS =
@@ -73,7 +73,7 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
     setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
-  // Role cycling — overlap crossfade-glitch. 15 = lcm(5 day, 3 night).
+  // Role cycling: overlap crossfade-glitch. 15 = lcm(5 day, 3 night).
   useEffect(() => {
     if (reduced) return;
     let settle: ReturnType<typeof setTimeout>;
@@ -251,7 +251,7 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
     );
   };
 
-  // --- Reduced-motion: static, stacked, fully readable. ---
+  // Reduced-motion: static, stacked, fully readable.
   if (reduced) {
     return (
       <section className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center gap-10 bg-[#f4f4f0] px-6 py-24 text-center">
@@ -269,14 +269,14 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
             During the night
           </p>
           <p className="mt-2 font-[family-name:var(--font-mono)] text-sm text-[#333]">
-            Full Stack Developer · Product Architect · Absorbing Something New
+            Full Stack Developer · Personal Projects · Trying New Tools
           </p>
         </div>
       </section>
     );
   }
 
-  // --- Full experience: night wipes in over day (soft edge, right -> left). ---
+  // Full experience: night wipes in over day (soft edge, right -> left).
   const sectionStyle = {
     backgroundColor: "#f4f4f0",
     "--wipe": 112,
@@ -300,7 +300,7 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
         })}
         <div className="day-extras absolute inset-x-0 bottom-[9vh] flex flex-col items-center gap-6 px-6">
           <p className="max-w-[42ch] text-center font-[family-name:var(--font-body)] text-sm text-[#555] md:text-base">
-            By day — I ship scalable, event-driven backends.
+            I build APIs, booking systems and cloud services.
           </p>
           <div className="flex items-center gap-6">
             {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -326,7 +326,7 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
         </div>
       </div>
 
-      {/* NIGHT — same centered core, wipes in from the right with a soft edge */}
+      {/* NIGHT: same centered core, wipes in from the right with a soft edge */}
       <div
         className="absolute inset-0 z-20 bg-[#0a0a0a]"
         style={
@@ -346,7 +346,7 @@ export default function Hero({ play = false, skipIntro = false }: HeroProps) {
         })}
         <div className="absolute inset-x-0 bottom-[9vh] flex flex-col items-center gap-6 px-6">
           <p className="max-w-[42ch] text-center font-[family-name:var(--font-body)] text-sm text-[#888] md:text-base">
-            By night — off the clock, always building something new.
+            Outside work, I build and experiment with my own projects.
           </p>
           <div className="flex items-center gap-6">
             {socialLinks.map(({ icon: Icon, href, label }) => (

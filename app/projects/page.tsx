@@ -6,14 +6,14 @@ export default function Projects() {
     <section className="w-full bg-[#0a0a0a] px-6 pb-28 pt-24 md:pt-36" aria-labelledby="case-studies-heading">
       <div className="mx-auto max-w-[1400px]">
         <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.3em] text-[#c8ff00]">
-          Selected engineering work
+          Projects
         </p>
         <div className="mt-5 grid gap-5 md:grid-cols-[1fr_0.7fr] md:items-end">
           <h2 id="case-studies-heading" className="font-[family-name:var(--font-display)] text-5xl font-bold leading-[0.95] tracking-tight text-[#ededed] md:text-7xl">
-            Systems, in practice.
+            Case studies
           </h2>
           <p className="max-w-[52ch] font-[family-name:var(--font-body)] text-base leading-relaxed text-[#999]">
-            Five case studies on booking reliability, cloud architecture, multi-tenant SaaS, payments and API performance. Production experience and personal projects are labelled separately.
+            A closer look at the systems I&apos;ve worked on at CodeHaste, KingpiN and Zluri, along with my personal projects. Repositories are linked where the code is public.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -36,7 +36,7 @@ export default function Projects() {
               <div className="mt-6 flex flex-wrap gap-2">
                 {study.stack.map((tag) => <span key={tag} className="border border-[#333] px-2 py-1 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-[0.1em] text-[#aaa]">{tag}</span>)}
               </div>
-              {"link" in study && <a href={study.link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.12em] text-[#c8ff00] hover:underline"><Github size={15} aria-hidden/> Review code <ExternalLink size={13} aria-hidden/></a>}
+              {"link" in study && <a href={study.link} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.12em] text-[#c8ff00] hover:underline"><Github size={15} aria-hidden/> View code <ExternalLink size={13} aria-hidden/></a>}
             </article>
           ))}
         </div>

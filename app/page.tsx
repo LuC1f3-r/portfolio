@@ -57,7 +57,7 @@ export default function Home() {
       {/* Cinematic Loader */}
       {showLoader && <StoryLoader onComplete={handleLoaderComplete} onSkip={handleSkip} />}
 
-      {/* Main Content — always mounted so the hero can pre-stage its intro
+      {/* Main Content: always mounted so the hero can pre-stage its intro
           behind the loader, then reveal the instant the curtain irises away. */}
       <SmoothScroll>
         <div className="relative w-full" inert={showLoader}>
@@ -70,7 +70,7 @@ export default function Home() {
               <Hero play={play} skipIntro={skipIntro} />
             </section>
 
-            {/* About pins + tears open via CSS sticky — render outside the
+            {/* About pins + tears open via CSS sticky: render outside the
                 transform-based SectionTransition so sticky isn't broken. */}
             <div id="about">
               <About />
@@ -83,7 +83,7 @@ export default function Home() {
 
             {/* Experience + Projects use CSS sticky to pin. A transformed
                 ancestor (any SectionTransition type) breaks sticky, so these
-                render in plain id wrappers — they handle their own motion. */}
+                render in plain id wrappers: they handle their own motion. */}
             <div id="experience">
               <Experience />
             </div>

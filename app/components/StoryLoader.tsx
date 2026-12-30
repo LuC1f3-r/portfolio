@@ -32,7 +32,7 @@ export default function StoryLoader({ onComplete, onSkip }: StoryLoaderProps) {
   }, []);
 
   // Simulated load progress (~4.5s). The color wipe across the name tracks it.
-  // Keep the updater pure — no side effects inside setProgress (React
+  // Keep the updater pure: no side effects inside setProgress (React
   // StrictMode double-invokes updaters in dev and would lose them).
   useEffect(() => {
     if (phase !== "loading") return;

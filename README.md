@@ -1,6 +1,6 @@
 # Niyaz Ahamad Herkal | Engineering Portfolio
 
-A personal portfolio showcasing software engineering experience, selected projects, technical skills, and contact information. The single-page experience combines a Next.js App Router application with scroll-driven animations and a reduced-motion mode.
+My portfolio contains my work history, case studies, public repositories, technical skills and contact details. It uses Next.js with scroll animations and a reduced-motion option.
 
 ## Stack
 
@@ -31,15 +31,13 @@ npm run start
 
 ## Project layout
 
-| Location | Purpose |
-| --- | --- |
-| `app/page.tsx` | Composes the home page and its sections |
-| `app/experience/page.tsx` | Professional experience timeline |
-| `app/projects/page.tsx` | Engineering case studies and project links |
-| `app/components/Impact.tsx` | Engineering impact and metrics |
-| `app/techstack/page.tsx` | Technical skills |
-| `app/contacts/page.tsx` | Contact section |
-| `app/components/` | Shared navigation, layout and animation components |
+- `app/page.tsx`: home page and sections
+- `app/experience/page.tsx`: work history
+- `app/projects/page.tsx`: case studies and repositories
+- `app/components/Impact.tsx`: key metrics
+- `app/techstack/page.tsx`: skills
+- `app/contacts/page.tsx`: contact form
+- `app/components/`: shared UI and animations
 
 ## Before publishing
 
@@ -55,7 +53,7 @@ The repository contains the portfolio site, not the proprietary systems featured
 
 The current case studies and confirmed booking scale live in `app/content/portfolio.ts`. The public portfolio uses **5,500+ franchisees served by the booking platform**, not a daily completed-bookings claim. Requests, transactions and completed bookings are different units. Only publish a daily count after its definition and measurement period are verified.
 
-The homepage offers a keyboard-accessible Skip intro button; the recruiter-facing case studies are readable without a pinned animation. Cloud & DevOps distinguishes applied portfolio work from production experience, and the public CVs reflect the current timeline.
+Visitors can skip the animated intro. The case studies are visible without scrolling through a pinned animation. Cloud & DevOps identifies tools used in personal projects separately from commercial work.
 
 Regenerate the public light/dark CVs (one page each) with:
 
@@ -64,4 +62,4 @@ python -m pip install reportlab
 python scripts/generate-public-cv.py
 ```
 
-The CV generator uses public, portfolio-oriented content; keep its booking scale and role dates consistent with the main site.
+Keep the CVs and site in sync when updating role dates or booking metrics.

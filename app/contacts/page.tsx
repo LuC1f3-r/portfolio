@@ -71,7 +71,7 @@ export default function ContactPage() {
     return () => ctx.revert();
   }, [reduced]);
 
-  // Magnetic send button — the transform trails the cursor via the CSS
+  // Magnetic send button: the transform trails the cursor via the CSS
   // transition, off the React render loop.
   const onBtnMove = (e: React.MouseEvent) => {
     const b = btnRef.current;
@@ -98,11 +98,11 @@ export default function ContactPage() {
         {/* Masked kinetic headline */}
         <h2 className="mb-16 font-[family-name:var(--font-display)] text-6xl font-bold leading-[0.9] tracking-tight text-[#ededed] sm:text-7xl md:text-8xl">
           <span className="contact-mask block" style={MASK_STYLE}>
-            <span className="contact-line block">Let&apos;s build</span>
+            <span className="contact-line block">Get in</span>
           </span>
           <span className="contact-mask block" style={MASK_STYLE}>
             <span className="contact-line block">
-              something <span className="text-[#c8ff00]">good.</span>
+              <span className="text-[#c8ff00]">touch</span>
             </span>
           </span>
         </h2>
@@ -134,12 +134,12 @@ export default function ContactPage() {
                 name="message"
                 required
                 rows={5}
-                placeholder="Tell me about what you're building..."
+                placeholder="How can I help?"
                 className={`${inputClass} resize-none`}
               />
             </div>
 
-            {/* Hidden formsubmit fields — do not remove */}
+            {/* Hidden formsubmit fields: do not remove */}
             <input type="hidden" name="_next" value="https://luc1f3r.vercel.app" />
             <input type="hidden" name="_captcha" value="false" />
 
@@ -197,9 +197,9 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Batman closer — the payoff the whole night has been building to */}
+        {/* Batman closer: the payoff the whole night has been building to */}
         <p className="mt-28 font-[family-name:var(--font-mono)] text-sm tracking-wide text-[#555]">
-          Full-time developer by day. And by night, I&apos;m{" "}
+          Engineer by day. By night, I&apos;m{" "}
           <span className="text-[#c8ff00]">Batman</span>.
         </p>
       </div>

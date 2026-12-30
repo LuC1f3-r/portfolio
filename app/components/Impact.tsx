@@ -7,14 +7,14 @@ import { bookingScale } from "@/app/content/portfolio";
 // Engineering proof points get top billing (they count up). The softer context
 // stats sit in a quiet strip below.
 const featured = [
-  { prefix: "", target: bookingScale.franchisees, suffix: "+", comma: true, label: "franchisees served by booking platform" },
+  { prefix: "", target: bookingScale.franchisees, suffix: "+", comma: true, label: "franchisees served by the booking platform" },
   { prefix: "−", target: 20, suffix: "%", comma: false, label: "API latency at Zluri" },
   { prefix: "", target: 3, suffix: "", comma: false, label: "interns led at BTrees" },
 ];
 
 const marqueeItems = [
   bookingScale.label,
-  "−20% API latency",
+  "20% lower API latency",
   "Technical Lead",
   "Concurrency & retry safety",
 ];
@@ -120,26 +120,26 @@ export default function Impact() {
 
       <div className="relative mx-auto max-w-[1400px]">
         <p className="mb-8 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.3em] text-[#666]">
-          By the numbers
+          Engineering impact
         </p>
 
         {/* Masked kinetic headline */}
         <h2 className="font-[family-name:var(--font-display)] text-[#ededed] text-5xl font-bold leading-[0.95] tracking-tight sm:text-6xl md:text-7xl">
           <span className="impact-mask block" style={MASK_STYLE}>
-            <span className="impact-line block">The numbers</span>
+            <span className="impact-line block">Selected</span>
           </span>
           <span className="impact-mask block" style={MASK_STYLE}>
             <span className="impact-line block">
-              held <span className="text-[#c8ff00]">under load.</span>
+              <span className="text-[#c8ff00]">results</span>
             </span>
           </span>
         </h2>
 
         <p className="mt-6 max-w-[46ch] font-[family-name:var(--font-body)] text-base text-[#888] md:text-lg">
-          Verified scale, performance and engineering ownership.
+          Results from my work at CodeHaste, Zluri and BTrees.
         </p>
 
-        {/* Featured production stats — count up + ignite lime */}
+        {/* Featured production stats: count up + ignite lime */}
         <div className="mt-20 grid grid-cols-1 gap-y-14 md:grid-cols-3 md:gap-y-0">
           {featured.map((m, i) => (
             <div
@@ -161,11 +161,11 @@ export default function Impact() {
 
         {/* Quiet context strip */}
         <p className="mt-20 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#555]">
-          3+ years of engineering experience · backend systems and SaaS
+          3+ years of engineering experience
         </p>
       </div>
 
-      {/* The page's single marquee — metric phrases drifting in outline type */}
+      {/* The page's single marquee: metric phrases drifting in outline type */}
       <div className="marquee relative mt-24 py-4" aria-hidden>
         <div className="marquee__track">
           {[...marqueeItems, ...marqueeItems].map((item, i) => (

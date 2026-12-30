@@ -117,7 +117,7 @@ export default function TechStack() {
   }, []);
 
   return (
-    // The one DAY beat low on the page — light, airy, a palette cleanser
+    // The one DAY beat low on the page: light, airy, a palette cleanser
     // between two dark sections.
     <section
       ref={sectionRef}
@@ -128,7 +128,7 @@ export default function TechStack() {
           Stack
         </p>
         <h2 className="mt-5 max-w-[16ch] font-[family-name:var(--font-display)] text-5xl font-bold leading-[0.95] tracking-tight text-[#111] md:text-7xl">
-          Tools I build with.
+          Technical skills
         </h2>
 
         <div className="mt-20 space-y-14">

@@ -108,7 +108,7 @@ export default function ScrollProgress() {
               whileHover={{ opacity: 1, x: 0 }}
               className="absolute right-10 text-xs font-mono text-zinc-400 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity"
             >
-              {label} — {id.charAt(0).toUpperCase() + id.slice(1)}
+              {label}: {id.charAt(0).toUpperCase() + id.slice(1)}
             </motion.span>
           </button>
         );

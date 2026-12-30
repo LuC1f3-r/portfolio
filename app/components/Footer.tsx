@@ -88,7 +88,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Niyaz Ahamad Herkal. All rights reserved.
           </p>
           <p className="text-[#888] text-xs font-[family-name:var(--font-mono)]">
-            Crafted with <span className="text-[#c8ff00]">♦</span> Next.js & GSAP
+            Built with Next.js and GSAP
           </p>
         </div>
       </div>

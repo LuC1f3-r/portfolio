@@ -91,7 +91,7 @@ export default function About() {
     }, section);
 
     return () => {
-      // ctx.revert() handles only this section's triggers — never
+      // ctx.revert() handles only this section's triggers: never
       // getAll().kill(), which would nuke every other section on remount.
       ctx.revert();
     };
@@ -124,7 +124,7 @@ export default function About() {
           ref={titleRef}
           className="font-[family-name:var(--font-display)] text-[#ededed] text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] tracking-tight mb-12 max-w-[18ch]"
         >
-          The engineer behind the work.
+          About me
         </h2>
 
         {/* Editorial bio */}
@@ -133,27 +133,26 @@ export default function About() {
           className="max-w-[62ch] space-y-6"
         >
           <p className="font-[family-name:var(--font-body)] text-[#ededed] text-lg sm:text-xl leading-[1.75]">
-            Senior Backend Engineer with over 3 years of experience building
-            scalable production APIs and{" "}
+            I&apos;m a senior backend engineer with over three years of experience building
+            production APIs and{" "}
             <strong className="text-[#c8ff00] font-semibold">
               event-driven microservices
             </strong>{" "}
             using Node.js, NestJS, and{" "}
             <strong className="text-[#c8ff00] font-semibold">AWS</strong>.
-            Previously promoted to Technical Lead at CodeHaste, where I owned the core booking domain for a platform serving{" "}
+            At CodeHaste, I led the booking and scheduling backend for a platform serving{" "}
             <strong className="text-[#c8ff00] font-semibold">
               {bookingScale.label}
             </strong>
-            . I specialise in TypeScript,{" "}
+            . My main tools are TypeScript,{" "}
             <strong className="font-semibold text-[#ededed]">
-              cloud-native services
+              PostgreSQL
             </strong>
-            , Kafka-based event flows, and distributed authentication systems.
+            , Kafka and Redis.
           </p>
 
           <p className="font-[family-name:var(--font-body)] text-[#888] text-base sm:text-lg leading-[1.75]">
-            Systems that hold under pressure are the ones worth building. That
-            conviction shapes every architectural decision I make.
+            Most of my work involves making APIs faster, handling concurrent requests and fixing problems in production. I also build payment integrations and multi-tenant applications.
           </p>
         </div>
 

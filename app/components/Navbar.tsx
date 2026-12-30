@@ -65,7 +65,7 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-50 bg-transparent"
       >
         {/* mix-blend-difference makes white auto-invert: dark over the white
-            day-hero, light over the dark sections — always readable. */}
+            day-hero, light over the dark sections: always readable. */}
         <div className="max-w-7xl mx-auto px-6 py-4 mix-blend-difference">
           <div className="flex items-center justify-between">
             {/* Logo */}

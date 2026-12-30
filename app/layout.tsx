@@ -21,9 +21,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
+  title: "Niyaz Ahamad Herkal | Senior Backend Engineer",
   description:
-    `Senior Software Engineer and former Technical Lead building event-driven backends with TypeScript, Node.js, PostgreSQL, and AWS. Owned core booking services for a platform serving ${bookingScale.label}.`,
+    `Senior Backend Engineer and former Technical Lead. TypeScript, Node.js, PostgreSQL and AWS. Owned booking services for a platform serving ${bookingScale.label}.`,
   keywords: [
     "LuC1f3-r",
     "Niyaz Herkal",
@@ -37,9 +37,9 @@ export const metadata = {
   creator: "LuC1f3-r",
   metadataBase: new URL("https://luc1f3r.vercel.app"),
   openGraph: {
-    title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
+    title: "Niyaz Ahamad Herkal | Senior Backend Engineer",
     description:
-      `Senior Software Engineer and former Technical Lead building event-driven backends with TypeScript, Node.js, PostgreSQL, and AWS. Owned core booking services for a platform serving ${bookingScale.label}.`,
+      `Senior Backend Engineer and former Technical Lead. TypeScript, Node.js, PostgreSQL and AWS. Owned booking services for a platform serving ${bookingScale.label}.`,
     url: "https://luc1f3r.vercel.app",
     siteName: "LuC1f3-r Portfolio",
     images: [
@@ -55,9 +55,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
+    title: "Niyaz Ahamad Herkal | Senior Backend Engineer",
     description:
-      `Senior Backend Engineer focused on reliable APIs, cloud infrastructure and booking systems serving ${bookingScale.label}.`,
+      `Senior Backend Engineer. APIs, cloud infrastructure and booking services for a platform serving ${bookingScale.label}.`,
     images: ["/preview.png"],
   },
 };

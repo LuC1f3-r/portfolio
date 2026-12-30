@@ -18,7 +18,7 @@ const experiences = [
     years: experience.codeHaste.dates,
     isCurrent: false,
     description:
-      `Built and scaled the core booking and scheduling backend for a platform serving ${bookingScale.label}. Promoted to Senior Software Engineer & Technical Lead in May 2026, owning booking concurrency, event-driven workflows and reliability.`,
+      `I owned the core booking and scheduling API for a platform serving ${bookingScale.label}. In May 2026, I was promoted to Senior Software Engineer & Technical Lead. My work focused on preventing booking conflicts, handling retries and improving reliability.`,
   },
   {
     id: 4,
@@ -28,14 +28,14 @@ const experiences = [
     years: experience.kingpin.dates,
     isCurrent: true,
     description:
-      "Project-based backend engineering for a live multi-tenant school management platform, covering NestJS, PostgreSQL, Prisma, REST APIs, role-based access control and AWS deployment.",
+      "I led backend development for a live multi-tenant school management platform. I worked on REST APIs, the PostgreSQL schema, role-based permissions and AWS deployment using NestJS and Prisma.",
   },
   {
     id: 2,
     startYear: "2023",
     company: "Zluri",
     role: "Software Development Engineer Intern",
-    years: "Aug 2023 – Mar 2024",
+    years: "Aug 2023 - Mar 2024",
     isCurrent: false,
     description:
       "Built SaaS integrations with Jira, Monday.com and Azure, resolved production data synchronization failures and reduced API latency by 20% through profiling and refactoring.",
@@ -45,7 +45,7 @@ const experiences = [
     startYear: "2022",
     company: "BTrees Technologies",
     role: "Backend Developer Intern",
-    years: "Nov 2022 – Mar 2023",
+    years: "Nov 2022 - Mar 2023",
     isCurrent: false,
     description:
       "Led three interns building REST APIs and backend services for a web application using Node.js, Express and MongoDB.",
@@ -71,7 +71,7 @@ export default function Experience() {
 
   // Scroll progress across the tall section drives which role is spotlighted.
   // The visual is pinned with native CSS `sticky` (robust under Lenis); GSAP
-  // only reads progress — no pin-spacer, no global kills.
+  // only reads progress: no pin-spacer, no global kills.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section || reduced) return;
@@ -97,7 +97,7 @@ export default function Experience() {
     return () => ctx.revert();
   }, [reduced]);
 
-  // --- Reduced motion: plain stacked timeline. ---
+  // Reduced motion: plain stacked timeline.
   if (reduced) {
     return (
       <section className="w-full bg-[#0b0a09] px-6 py-24">
@@ -106,7 +106,7 @@ export default function Experience() {
             Experience
           </p>
           <h2 className="mb-14 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[#ededed] md:text-5xl">
-            Where I&apos;ve built things.
+            Work history
           </h2>
           <div className="border-t border-[#1e1e1e]">
             {experiences.map((exp) => (
@@ -134,14 +134,14 @@ export default function Experience() {
     );
   }
 
-  // --- Full: pinned timeline. Section is tall; the inner panel sticks. ---
+  // Full: pinned timeline. Section is tall; the inner panel sticks.
   return (
     <section
       ref={sectionRef}
       className="relative w-full bg-[#0b0a09]"
       style={{ minHeight: `${experiences.length * 100}vh` }}
     >
-      {/* Dusk ember — orange (the day accent) bleeding up from the horizon,
+      {/* Dusk ember: orange (the day accent) bleeding up from the horizon,
           the visual bridge between day and full night. */}
       <div
         aria-hidden
@@ -154,13 +154,13 @@ export default function Experience() {
 
       <div className="sticky top-0 flex h-[100dvh] items-center overflow-hidden">
         <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 px-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
-          {/* LEFT — pinned: kicker, heading, the changing year, progress */}
+          {/* LEFT: pinned: kicker, heading, the changing year, progress */}
           <div className="relative">
             <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.3em] text-[#888]">
               Experience
             </p>
             <h2 className="mt-5 max-w-[14ch] font-[family-name:var(--font-display)] text-2xl font-bold leading-tight tracking-tight text-[#ededed] md:text-4xl">
-              Where I&apos;ve built things.
+              Work history
             </h2>
 
             {/* Changing year */}
@@ -195,7 +195,7 @@ export default function Experience() {
             </div>
           </div>
 
-          {/* RIGHT — the spotlighted role, cross-fading as you scroll */}
+          {/* RIGHT: the spotlighted role, cross-fading as you scroll */}
           <div className="relative h-[46vh] min-h-[300px]">
             {experiences.map((exp, i) => (
               <div
