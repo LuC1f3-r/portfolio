@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Niyaz Ahamad Herkal | Engineering Portfolio
 
-## Getting Started
+A personal portfolio showcasing software engineering experience, selected projects, technical skills, and contact information. The single-page experience combines a Next.js App Router application with scroll-driven animations and a reduced-motion mode.
 
-First, run the development server:
+## Stack
+
+- Next.js 15, React 19, and TypeScript
+- Tailwind CSS for layout and responsive styling
+- GSAP and ScrollTrigger for timeline and section animation
+- Lenis for smooth scrolling
+- Lucide React for icons
+
+## Run locally
+
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Changes to the application are reflected in the development server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To check TypeScript and build the production application:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run build
+npm run start
+```
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+| Location | Purpose |
+| --- | --- |
+| `app/page.tsx` | Composes the home page and its sections |
+| `app/experience/page.tsx` | Professional experience timeline |
+| `app/projects/page.tsx` | Engineering case studies and project links |
+| `app/components/Impact.tsx` | Engineering impact and metrics |
+| `app/techstack/page.tsx` | Technical skills |
+| `app/contacts/page.tsx` | Contact section |
+| `app/components/` | Shared navigation, layout and animation components |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before publishing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Run the TypeScript check and production build.
+- Check the home page and navigation at desktop and mobile widths.
+- Enable the operating system's reduced-motion preference and verify the content stays readable.
+- Confirm that external project links open the intended repositories.
+- Keep professional experience dates and portfolio claims consistent with the current résumé.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The repository contains the portfolio site, not the proprietary systems featured in its case studies.
