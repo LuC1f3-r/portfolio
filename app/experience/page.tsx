@@ -13,11 +13,11 @@ const experiences = [
     id: 1,
     startYear: "2024",
     company: "CodeHaste",
-    role: "Software Engineer",
-    years: "2024 - Present",
-    isCurrent: true,
+    role: "Software Engineer / Technical Lead",
+    years: "Jun 2024 - Oct 2026",
+    isCurrent: false,
     description:
-      "Building scalable microservices in NestJS, integrating AWS Cognito for secure auth, leading end-to-end product work, and hardening CI/CD and testing to 95% coverage with Jest.",
+      "Built and scaled the core booking and scheduling backend with NestJS, PostgreSQL and AWS Cognito. Promoted to Technical Lead in May 2026, owning reliability, event-driven workflows and booking concurrency.",
   },
   {
     id: 2,
