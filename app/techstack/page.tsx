@@ -23,6 +23,11 @@ import {
   SiGit,
   SiLinux,
   SiAmazon,
+  SiKubernetes,
+  SiHelm,
+  SiTerraform,
+  SiGithubactions,
+  SiDatadog,
 } from "react-icons/si";
 
 if (typeof window !== "undefined") {
@@ -55,17 +60,36 @@ const techCategories: { title: string; items: TechItem[] }[] = [
     ],
   },
   {
-    title: "Infrastructure",
+    title: "Data & Messaging",
     items: [
-      { icon: SiDocker, name: "Docker" },
       { icon: SiPostgresql, name: "PostgreSQL" },
       { icon: SiMongodb, name: "MongoDB" },
       { icon: SiRedis, name: "Redis" },
       { icon: SiApachekafka, name: "Kafka" },
+      { icon: null, name: "BullMQ" },
       { icon: null, name: "AWS SQS" },
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      { icon: SiAmazon, name: "AWS ECS / SQS / Cognito" },
+      { icon: SiDocker, name: "Docker" },
+      { icon: SiGithubactions, name: "GitHub Actions / CI/CD" },
       { icon: SiGit, name: "Git" },
       { icon: SiLinux, name: "Linux" },
-      { icon: SiAmazon, name: "AWS" },
+      { icon: SiKubernetes, name: "Kubernetes (portfolio)" },
+      { icon: SiTerraform, name: "Terraform (portfolio)" },
+      { icon: SiHelm, name: "Helm (familiarity)" },
+    ],
+  },
+  {
+    title: "Observability & Quality",
+    items: [
+      { icon: SiDatadog, name: "Datadog tracing" },
+      { icon: null, name: "Structured logging" },
+      { icon: null, name: "Jest" },
+      { icon: null, name: "API profiling" },
     ],
   },
 ];

@@ -56,9 +56,10 @@ const featherMask =
 
 interface HeroProps {
   play?: boolean;
+  skipIntro?: boolean;
 }
 
-export default function Hero({ play = false }: HeroProps) {
+export default function Hero({ play = false, skipIntro = false }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const dayRef = useRef<HTMLDivElement>(null);
 
@@ -96,16 +97,23 @@ export default function Hero({ play = false }: HeroProps) {
   useEffect(() => {
     if (reduced || !dayRef.current) return;
     const d = dayRef.current;
+    if (skipIntro) {
+      gsap.set(d.querySelectorAll(".hero-line"), { yPercent: 0 });
+      gsap.set(d.querySelectorAll(".day-kicker"), { autoAlpha: 1, x: 0 });
+      gsap.set(d.querySelectorAll(".role-swap, .day-extras > *"), { autoAlpha: 1, y: 0 });
+      gsap.set(d.querySelectorAll(".hero-mask"), { overflow: "visible" });
+      return;
+    }
     gsap.set(d.querySelectorAll(".hero-line"), { yPercent: 118 });
     gsap.set(d.querySelectorAll(".day-kicker"), { autoAlpha: 0, x: -24 });
     gsap.set(d.querySelectorAll(".role-swap"), { autoAlpha: 0, y: 30 });
     gsap.set(d.querySelectorAll(".day-extras > *"), { autoAlpha: 0, y: 30 });
-  }, [reduced]);
+  }, [reduced, skipIntro]);
 
   // The intro. Fires when the loader hands off (`play`). Masked name lines
   // sweep up in sequence, then the kicker, roles and support elements cascade.
   useEffect(() => {
-    if (!play || reduced || !dayRef.current) return;
+    if (!play || reduced || skipIntro || !dayRef.current) return;
     const d = dayRef.current;
     const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
     tl.to(d.querySelectorAll(".hero-line"), {
@@ -134,7 +142,7 @@ export default function Hero({ play = false }: HeroProps) {
     return () => {
       tl.kill();
     };
-  }, [play, reduced]);
+  }, [play, reduced, skipIntro]);
 
   // First scroll pins the hero; the night panel wipes in from the right with a
   // soft feathered edge (right -> left). --wipe lives on the section so the
@@ -255,6 +263,7 @@ export default function Hero({ play = false }: HeroProps) {
             Backend Engineer · Microservices · AWS Cloud
           </p>
         </div>
+        <a href="#projects" onClick={handleViewWork} className="inline-flex bg-[#c8ff00] px-6 py-3 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[#0a0a0a]">View my work</a>
         <div className="border-t border-[#111]/15 pt-8">
           <p className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.35em] text-[#888]">
             During the night

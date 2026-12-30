@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { bookingScale } from "@/app/content/portfolio";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -132,20 +133,20 @@ export default function About() {
           className="max-w-[62ch] space-y-6"
         >
           <p className="font-[family-name:var(--font-body)] text-[#ededed] text-lg sm:text-xl leading-[1.75]">
-            Results-driven Backend Engineer with 3 years of experience building
+            Senior Backend Engineer with over 3 years of experience building
             scalable production APIs and{" "}
             <strong className="text-[#c8ff00] font-semibold">
               event-driven microservices
             </strong>{" "}
             using Node.js, NestJS, and{" "}
             <strong className="text-[#c8ff00] font-semibold">AWS</strong>.
-            Currently leading backend architecture on a B2C platform scaled to{" "}
+            Previously promoted to Technical Lead at CodeHaste, where I owned the core booking domain for a platform serving{" "}
             <strong className="text-[#c8ff00] font-semibold">
-              10,000+ daily transactions
+              {bookingScale.label}
             </strong>
-            ; specialist in TypeScript,{" "}
+            . I specialise in TypeScript,{" "}
             <strong className="font-semibold text-[#ededed]">
-              AWS serverless
+              cloud-native services
             </strong>
             , Kafka-based event flows, and distributed authentication systems.
           </p>

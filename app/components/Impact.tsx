@@ -2,20 +2,21 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { gsap } from "gsap";
+import { bookingScale } from "@/app/content/portfolio";
 
-// The production wins get top billing (they count up). The softer context
+// Engineering proof points get top billing (they count up). The softer context
 // stats sit in a quiet strip below.
 const featured = [
-  { prefix: "", target: 10000, suffix: "+", comma: true, label: "daily booking transactions" },
-  { prefix: "−", target: 60, suffix: "%", comma: false, label: "fewer redundant auth calls" },
-  { prefix: "−", target: 20, suffix: "%", comma: false, label: "lower inter-service latency" },
+  { prefix: "", target: bookingScale.franchisees, suffix: "+", comma: true, label: "franchisees served by booking platform" },
+  { prefix: "−", target: 20, suffix: "%", comma: false, label: "API latency at Zluri" },
+  { prefix: "", target: 3, suffix: "", comma: false, label: "interns led at BTrees" },
 ];
 
 const marqueeItems = [
-  "10,000+ transactions / day",
-  "−60% redundant auth",
-  "−20% inter-service latency",
-  "95% test coverage",
+  bookingScale.label,
+  "−20% API latency",
+  "Technical Lead",
+  "Concurrency & retry safety",
 ];
 
 const fmt = (n: number, comma: boolean) =>
@@ -135,7 +136,7 @@ export default function Impact() {
         </h2>
 
         <p className="mt-6 max-w-[46ch] font-[family-name:var(--font-body)] text-base text-[#888] md:text-lg">
-          Measured in production — real systems under real traffic.
+          Verified scale, performance and engineering ownership.
         </p>
 
         {/* Featured production stats — count up + ignite lime */}
@@ -160,7 +161,7 @@ export default function Impact() {
 
         {/* Quiet context strip */}
         <p className="mt-20 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#555]">
-          3 years coding · 7 projects shipped
+          3+ years of engineering experience · backend systems and SaaS
         </p>
       </div>
 

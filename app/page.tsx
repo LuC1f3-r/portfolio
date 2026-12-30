@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import StoryLoader from "@/app/components/StoryLoader";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import SectionTransition from "@/app/components/SectionTransition";
@@ -21,13 +21,29 @@ export default function Home() {
   // Scroll stays locked through the loader AND the intro reveal, so the
   // choreographed moment can't be scrolled through.
   const [locked, setLocked] = useState(true);
+  const [skipIntro, setSkipIntro] = useState(false);
+  const unlockTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mainRef = useRef<HTMLElement>(null);
 
-  const handleLoaderComplete = () => {
+  const handleLoaderComplete = useCallback(() => {
     setShowLoader(false);
     setPlay(true);
-    // Release scroll once the intro sequence has played out.
-    window.setTimeout(() => setLocked(false), 1600);
-  };
+    if (unlockTimer.current) clearTimeout(unlockTimer.current);
+    unlockTimer.current = setTimeout(() => setLocked(false), 1600);
+  }, []);
+
+  const handleSkip = useCallback(() => {
+    if (unlockTimer.current) clearTimeout(unlockTimer.current);
+    setSkipIntro(true);
+    setShowLoader(false);
+    setPlay(true);
+    setLocked(false);
+    window.requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }));
+  }, []);
+
+  useEffect(() => () => {
+    if (unlockTimer.current) clearTimeout(unlockTimer.current);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = locked ? "hidden" : "";
@@ -39,19 +55,19 @@ export default function Home() {
   return (
     <>
       {/* Cinematic Loader */}
-      {showLoader && <StoryLoader onComplete={handleLoaderComplete} />}
+      {showLoader && <StoryLoader onComplete={handleLoaderComplete} onSkip={handleSkip} />}
 
       {/* Main Content — always mounted so the hero can pre-stage its intro
           behind the loader, then reveal the instant the curtain irises away. */}
       <SmoothScroll>
-        <div className="relative w-full">
+        <div className="relative w-full" inert={showLoader}>
           {/* Navigation */}
           <Navbar />
 
-          <main className="w-full">
+          <main ref={mainRef} tabIndex={-1} className="w-full focus:outline-none">
             {/* Hero Section */}
             <section id="home" className="min-h-screen">
-              <Hero play={play} />
+              <Hero play={play} skipIntro={skipIntro} />
             </section>
 
             {/* About pins + tears open via CSS sticky — render outside the

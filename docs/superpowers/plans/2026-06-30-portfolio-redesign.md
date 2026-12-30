@@ -1,5 +1,7 @@
 # Portfolio Redesign Implementation Plan
 
+> **Historical planning document, superseded December 2026.** The active portfolio evidence and titles are maintained in `app/content/portfolio.ts`; historical metric estimates and employment statuses in this draft are not verified current claims.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. For each visual task, also consult the **design-taste-frontend** and **high-end-visual-design** skills before writing JSX/CSS.
 
 **Goal:** Rebuild the Next.js portfolio from its generic AI-default purple/pink look into an Awwwards-caliber dark-editorial, kinetic-type site ("by day / by night", acid-lime accent) that surfaces the owner's real backend achievements.

@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 
 interface StoryLoaderProps {
   onComplete: () => void;
+  onSkip: () => void;
 }
 
-export default function StoryLoader({ onComplete }: StoryLoaderProps) {
+export default function StoryLoader({ onComplete, onSkip }: StoryLoaderProps) {
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<"loading" | "settled" | "exiting">(
     "loading"
@@ -17,9 +18,9 @@ export default function StoryLoader({ onComplete }: StoryLoaderProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      onComplete();
+      onSkip();
     }
-  }, [onComplete]);
+  }, [onSkip]);
 
   // Failsafe: never trap the user on the loader. Force the exit iris after a
   // hard cap even if the simulated progress stalls for any reason.
@@ -46,12 +47,14 @@ export default function StoryLoader({ onComplete }: StoryLoaderProps) {
   useEffect(() => {
     if (phase !== "loading" || progress < 100) return;
     const settle = setTimeout(() => setPhase("settled"), 320);
-    const exit = setTimeout(() => setPhase("exiting"), 1000);
-    return () => {
-      clearTimeout(settle);
-      clearTimeout(exit);
-    };
+    return () => clearTimeout(settle);
   }, [progress, phase]);
+
+  useEffect(() => {
+    if (phase !== "settled") return;
+    const exit = setTimeout(() => setPhase("exiting"), 680);
+    return () => clearTimeout(exit);
+  }, [phase]);
 
   // Color fills the word left→right by load progress; cyan drops on settle.
   const revealClip = `inset(0 ${100 - progress}% 0 0)`;
@@ -71,6 +74,13 @@ export default function StoryLoader({ onComplete }: StoryLoaderProps) {
         if (phase === "exiting") onComplete();
       }}
     >
+      <button
+        type="button"
+        onClick={onSkip}
+        className="absolute bottom-10 right-6 z-30 border border-[#c8ff00] bg-[#0a0a0a] px-5 py-3 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.14em] text-[#c8ff00] transition-colors hover:bg-[#c8ff00] hover:text-[#0a0a0a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c8ff00] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0a0a0a] sm:right-12"
+      >
+        Skip intro <span aria-hidden="true">→</span>
+      </button>
       {/* Subtle scan lines */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"

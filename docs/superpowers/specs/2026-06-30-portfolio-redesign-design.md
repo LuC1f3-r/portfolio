@@ -1,5 +1,7 @@
 # Portfolio Redesign — "By Day / By Night" Dark Editorial
 
+> **Historical planning document, superseded December 2026.** The active portfolio evidence and titles are maintained in `app/content/portfolio.ts`; historical metric estimates and employment statuses in this draft are not verified current claims.
+
 **Date:** 2026-06-30
 **Owner:** Niyaz Ahamad Herkal (alias LuC1f3-r)
 **Status:** Approved — ready for implementation plan

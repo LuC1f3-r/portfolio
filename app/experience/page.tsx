@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { bookingScale, experience } from "@/app/content/portfolio";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -12,32 +13,42 @@ const experiences = [
   {
     id: 1,
     startYear: "2024",
-    company: "CodeHaste",
-    role: "Software Engineer / Technical Lead",
-    years: "Jun 2024 - Oct 2026",
+    company: experience.codeHaste.company,
+    role: experience.codeHaste.title,
+    years: experience.codeHaste.dates,
     isCurrent: false,
     description:
-      "Built and scaled the core booking and scheduling backend with NestJS, PostgreSQL and AWS Cognito. Promoted to Technical Lead in May 2026, owning reliability, event-driven workflows and booking concurrency.",
+      `Built and scaled the core booking and scheduling backend for a platform serving ${bookingScale.label}. Promoted to Senior Software Engineer & Technical Lead in May 2026, owning booking concurrency, event-driven workflows and reliability.`,
+  },
+  {
+    id: 4,
+    startYear: "2024",
+    company: experience.kingpin.company,
+    role: experience.kingpin.title,
+    years: experience.kingpin.dates,
+    isCurrent: true,
+    description:
+      "Project-based backend engineering for a live multi-tenant school management platform, covering NestJS, PostgreSQL, Prisma, REST APIs, role-based access control and AWS deployment.",
   },
   {
     id: 2,
     startYear: "2023",
     company: "Zluri",
-    role: "Software Development Engineer",
-    years: "2023 · 7 months",
+    role: "Software Development Engineer Intern",
+    years: "Aug 2023 – Mar 2024",
     isCurrent: false,
     description:
-      "Engineered backend features for high-traffic integrations (Monday.com, JumpCloud, Azure, JFrog, GitBook), cutting latency and downtime while raising reliability and security.",
+      "Built SaaS integrations with Jira, Monday.com and Azure, resolved production data synchronization failures and reduced API latency by 20% through profiling and refactoring.",
   },
   {
     id: 3,
     startYear: "2022",
     company: "BTrees Technologies",
     role: "Backend Developer Intern",
-    years: "2022 · 5 months",
+    years: "Nov 2022 – Mar 2023",
     isCurrent: false,
     description:
-      "Led 3 developers to ship a dynamic web app for an educational institution, lifting engagement 30% and cutting page load time 40%.",
+      "Led three interns building REST APIs and backend services for a web application using Node.js, Express and MongoDB.",
   },
 ];
 
@@ -51,7 +62,11 @@ export default function Experience() {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const media = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 767px)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, []);
 
   // Scroll progress across the tall section drives which role is spotlighted.
@@ -97,7 +112,7 @@ export default function Experience() {
             {experiences.map((exp) => (
               <div
                 key={exp.id}
-                className="grid grid-cols-[7rem_1fr] gap-6 border-b border-[#1e1e1e] py-8"
+                className="grid grid-cols-1 gap-3 border-b border-[#1e1e1e] py-8 sm:grid-cols-[9rem_1fr] sm:gap-6"
               >
                 <span className="font-[family-name:var(--font-mono)] text-xs text-[#888]">
                   {exp.years}
@@ -124,7 +139,7 @@ export default function Experience() {
     <section
       ref={sectionRef}
       className="relative w-full bg-[#0b0a09]"
-      style={{ minHeight: "320vh" }}
+      style={{ minHeight: `${experiences.length * 100}vh` }}
     >
       {/* Dusk ember — orange (the day accent) bleeding up from the horizon,
           the visual bridge between day and full night. */}
@@ -185,6 +200,7 @@ export default function Experience() {
             {experiences.map((exp, i) => (
               <div
                 key={exp.id}
+                aria-hidden={active !== i}
                 className={`absolute inset-0 flex flex-col justify-center ${TRANSITION} ${
                   active === i
                     ? "translate-y-0 opacity-100"

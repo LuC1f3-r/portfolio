@@ -1,6 +1,7 @@
 import "./globals.css";
 import CursorTrail from "./components/cursorTrail";
 import Script from "next/script";
+import { bookingScale } from "@/app/content/portfolio";
 import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 
 const display = Bricolage_Grotesque({
@@ -20,9 +21,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Niyaz Ahamad Herkal — Backend Engineer",
+  title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
   description:
-    "Backend Engineer building scalable APIs and event-driven microservices with Node.js, NestJS, and AWS. Architected a B2C platform scaled to 10,000+ daily transactions.",
+    `Senior Software Engineer and former Technical Lead building event-driven backends with TypeScript, Node.js, PostgreSQL, and AWS. Owned core booking services for a platform serving ${bookingScale.label}.`,
   keywords: [
     "LuC1f3-r",
     "Niyaz Herkal",
@@ -36,9 +37,9 @@ export const metadata = {
   creator: "LuC1f3-r",
   metadataBase: new URL("https://luc1f3r.vercel.app"),
   openGraph: {
-    title: "Niyaz Ahamad Herkal — Backend Engineer",
+    title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
     description:
-      "Backend Engineer building scalable APIs and event-driven microservices with Node.js, NestJS, and AWS. Architected a B2C platform scaled to 10,000+ daily transactions.",
+      `Senior Software Engineer and former Technical Lead building event-driven backends with TypeScript, Node.js, PostgreSQL, and AWS. Owned core booking services for a platform serving ${bookingScale.label}.`,
     url: "https://luc1f3r.vercel.app",
     siteName: "LuC1f3-r Portfolio",
     images: [
@@ -54,9 +55,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Niyaz Ahamad Herkal — Backend Engineer",
+    title: "Niyaz Ahamad Herkal — Senior Backend Engineer",
     description:
-      "Backend Engineer building scalable APIs and event-driven microservices with Node.js, NestJS, and AWS.",
+      `Senior Backend Engineer focused on reliable APIs, cloud infrastructure and booking systems serving ${bookingScale.label}.`,
     images: ["/preview.png"],
   },
 };
