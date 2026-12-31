@@ -140,7 +140,7 @@ export default function ContactPage() {
             </div>
 
             {/* Hidden formsubmit fields: do not remove */}
-            <input type="hidden" name="_next" value="https://luc1f3r.vercel.app" />
+            <input type="hidden" name="_next" value="https://niyaz.runs-on.dev" />
             <input type="hidden" name="_captcha" value="false" />
 
             <button

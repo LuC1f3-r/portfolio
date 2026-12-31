@@ -1,5 +1,7 @@
 # Niyaz Ahamad Herkal | Engineering Portfolio
 
+[Live portfolio](https://niyaz.runs-on.dev)
+
 My portfolio contains my work history, case studies, public repositories, technical skills and contact details. It uses Next.js with scroll animations and a reduced-motion option.
 
 ## Stack

@@ -33,14 +33,14 @@ export const metadata = {
     "Node.js",
     "NestJS",
   ],
-  authors: [{ name: "Niyaz Ahamad Herkal", url: "https://luc1f3r.vercel.app" }],
+  authors: [{ name: "Niyaz Ahamad Herkal", url: "https://niyaz.runs-on.dev" }],
   creator: "LuC1f3-r",
-  metadataBase: new URL("https://luc1f3r.vercel.app"),
+  metadataBase: new URL("https://niyaz.runs-on.dev"),
   openGraph: {
     title: "Niyaz Ahamad Herkal | Senior Backend Engineer",
     description:
       `Senior Backend Engineer and former Technical Lead. TypeScript, Node.js, PostgreSQL and AWS. Owned booking services for a platform serving ${bookingScale.label}.`,
-    url: "https://luc1f3r.vercel.app",
+    url: "https://niyaz.runs-on.dev",
     siteName: "LuC1f3-r Portfolio",
     images: [
       {
@@ -76,7 +76,7 @@ export default function RootLayout({
         <Script
           async
           defer
-          data-domain="luc1f3r.vercel.app"
+          data-domain="niyaz.runs-on.dev"
           src="https://plausible.io/js/plausible.js"
           strategy="afterInteractive"
         />
