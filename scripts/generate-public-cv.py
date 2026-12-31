@@ -21,7 +21,7 @@ SUMMARY = (
     "production troubleshooting, automated testing and cloud-native delivery."
 )
 ROLES = [
-    ("CodeHaste", "Senior Software Engineer & Technical Lead | May 2026 - Oct 2026",
+    ("CodeHaste", "Senior Software Engineer & Technical Lead | May 2026 - Dec 2026",
      "Software Engineer | Jun 2024 - May 2026", [
          "Owned the core booking and scheduling domain on a platform serving 5,500+ franchisees, using NestJS, TypeScript and PostgreSQL.",
          "Protected concurrent booking requests with transactions, database constraints, deterministic idempotency and safe retries. Supported recurring schedules and timezone-aware processing.",

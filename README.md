@@ -55,7 +55,7 @@ The repository contains the portfolio site, not the proprietary systems featured
 
 The current case studies and confirmed booking scale live in `app/content/portfolio.ts`. The public portfolio uses **5,500+ franchisees served by the booking platform**, not a daily completed-bookings claim. Requests, transactions and completed bookings are different units. Only publish a daily count after its definition and measurement period are verified.
 
-Visitors can skip the animated intro. The case studies are visible without scrolling through a pinned animation. Cloud & DevOps identifies tools used in personal projects separately from commercial work.
+Visitors can skip the animated intro. Case studies and repository cards animate in once as they enter the viewport. A thin progress bar tracks reading position. Both respect reduced-motion preferences, and the content stays readable without the animations. Cloud & DevOps identifies tools used in personal projects separately from commercial work.
 
 Regenerate the public light/dark CVs (one page each) with:
 

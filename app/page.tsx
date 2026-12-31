@@ -5,6 +5,7 @@ import StoryLoader from "@/app/components/StoryLoader";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import SectionTransition from "@/app/components/SectionTransition";
 import Navbar from "@/app/components/Navbar";
+import ReadingProgress from "@/app/components/ReadingProgress";
 import Footer from "@/app/components/Footer";
 import Hero from "@/app/components/Hero";
 import About from "@/app/about/page";
@@ -63,6 +64,7 @@ export default function Home() {
         <div className="relative w-full" inert={showLoader}>
           {/* Navigation */}
           <Navbar />
+          <ReadingProgress />
 
           <main ref={mainRef} tabIndex={-1} className="w-full focus:outline-none">
             {/* Hero Section */}
@@ -81,9 +83,7 @@ export default function Home() {
               <Impact />
             </SectionTransition>
 
-            {/* Experience + Projects use CSS sticky to pin. A transformed
-                ancestor (any SectionTransition type) breaks sticky, so these
-                render in plain id wrappers: they handle their own motion. */}
+            {/* Experience and Projects manage their own scroll motion. */}
             <div id="experience">
               <Experience />
             </div>

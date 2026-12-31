@@ -11,7 +11,7 @@ export const experience = {
   codeHaste: {
     company: "CodeHaste",
     title: "Senior Software Engineer & Technical Lead",
-    dates: "Jun 2024 - Oct 2026",
+    dates: "Jun 2024 - Dec 2026",
     promotion: "Promoted May 2026",
   },
   kingpin: {
